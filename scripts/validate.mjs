@@ -1,0 +1,1 @@
+import {readFile} from 'node:fs/promises';import {validateData} from '../src/model.js';const d=validateData(JSON.parse(await readFile('data/cards.json','utf8')));console.log('Validated',d.cards.length,'cards');
