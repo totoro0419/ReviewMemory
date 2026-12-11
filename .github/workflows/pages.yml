@@ -17,6 +17,16 @@ jobs:
       - run: npm run validate
       - run: npm test
       - run: npm run build
+      - run: node --check src/app.js && node --check src/storage.js && node --check sw.js
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node qa/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-qa
+          path: qa/evidence/
+          if-no-files-found: warn
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
